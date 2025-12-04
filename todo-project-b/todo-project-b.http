@@ -1,0 +1,175 @@
+@todo-project-b_HostAddress = http://localhost:5249
+
+### Health Check
+GET {{todo-project-b_HostAddress}}/health
+
+###
+
+### Register New User
+POST {{todo-project-b_HostAddress}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "student@example.com",
+  "password": "password123"
+}
+
+###
+
+### Login
+# @name login
+POST {{todo-project-b_HostAddress}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "student@example.com",
+  "password": "password123"
+}
+
+###
+
+@token = {{login.response.body.$.token}}
+
+### Get Current User
+GET {{todo-project-b_HostAddress}}/auth/me
+Authorization: Bearer {{token}}
+
+###
+
+### Create Task
+POST {{todo-project-b_HostAddress}}/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Домашнее задание по математике",
+  "description": "Решить задачи 1-10 на странице 45",
+  "deadline": "2025-12-15T23:59:59Z",
+  "subject": "Математика",
+  "type": "homework",
+  "status": "pending",
+  "comments": "Не забыть про задачу 7"
+}
+
+###
+
+### Create Another Task
+POST {{todo-project-b_HostAddress}}/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Эссе по истории",
+  "description": "Написать эссе о Второй мировой войне",
+  "deadline": "2025-12-20T23:59:59Z",
+  "subject": "История",
+  "type": "essay",
+  "status": "in-progress",
+  "comments": "Минимум 500 слов"
+}
+
+###
+
+### Get All Tasks
+GET {{todo-project-b_HostAddress}}/tasks
+Authorization: Bearer {{token}}
+
+###
+
+### Get Tasks with Pagination and Sorting
+GET {{todo-project-b_HostAddress}}/tasks?page=1&limit=10&sortBy=deadline&order=asc
+Authorization: Bearer {{token}}
+
+###
+
+### Get Task by ID (replace {id} with actual task ID)
+GET {{todo-project-b_HostAddress}}/tasks/1
+Authorization: Bearer {{token}}
+
+###
+
+### Update Task (Full Update)
+PUT {{todo-project-b_HostAddress}}/tasks/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Домашнее задание по математике (ОБНОВЛЕНО)",
+  "description": "Решить задачи 1-15 на странице 45",
+  "deadline": "2025-12-16T23:59:59Z",
+  "subject": "Математика",
+  "type": "homework",
+  "status": "in-progress",
+  "comments": "Уже решил первые 5 задач"
+}
+
+###
+
+### Partial Update (PATCH)
+PATCH {{todo-project-b_HostAddress}}/tasks/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "completed",
+  "comments": "Все задачи выполнены!"
+}
+
+###
+
+### Search Tasks
+GET {{todo-project-b_HostAddress}}/tasks/search?q=математика
+Authorization: Bearer {{token}}
+
+###
+
+### Delete Task
+DELETE {{todo-project-b_HostAddress}}/tasks/1
+Authorization: Bearer {{token}}
+
+###
+
+### ========== ADMIN ENDPOINTS ==========
+
+### Register Admin User (manually set IsAdmin=true in database)
+POST {{todo-project-b_HostAddress}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "admin123"
+}
+
+###
+
+### Login as Admin
+# @name adminLogin
+POST {{todo-project-b_HostAddress}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "admin123"
+}
+
+###
+
+@adminToken = {{adminLogin.response.body.$.token}}
+
+### Get All Users (Admin Only)
+GET {{todo-project-b_HostAddress}}/admin/users
+Authorization: Bearer {{adminToken}}
+
+###
+
+### Delete User (Admin Only) - replace {id} with actual user ID
+DELETE {{todo-project-b_HostAddress}}/admin/users/2
+Authorization: Bearer {{adminToken}}
+
+###
+roject_b_HostAddress = http://localhost:5249
+
+GET {{todo_project_b_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

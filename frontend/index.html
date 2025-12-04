@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO - Ülesannete haldus</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Auth Section (Login/Register) -->
+    <div id="authSection" class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>TODO</h1>
+                <p>Ülesannete haldussüsteem</p>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form">
+                <h2>Sisselogimine</h2>
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label for="loginEmail">E-post</label>
+                        <input type="email" id="loginEmail" placeholder="opilane@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Parool</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Logi sisse
+                    </button>
+                </form>
+                <p class="switch-form">
+                    Pole kontot? <a href="#" id="showRegister">Registreeru</a>
+                </p>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="auth-form" style="display: none;">
+                <h2>Registreerimine</h2>
+                <form id="registerFormElement">
+                    <div class="form-group">
+                        <label for="registerEmail">E-post</label>
+                        <input type="email" id="registerEmail" placeholder="opilane@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Parool</label>
+                        <input type="password" id="registerPassword" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPasswordConfirm">Kinnita parool</label>
+                        <input type="password" id="registerPasswordConfirm" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Loo konto
+                    </button>
+                </form>
+                <p class="switch-form">
+                    Juba on konto? <a href="#" id="showLogin">Logi sisse</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Section -->
+    <div id="appSection" class="app-container" style="display: none;">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>TODO</h1>
+            </div>
+            <div class="header-right">
+                <span id="userEmail" class="user-email"></span>
+                <button id="logoutBtn" class="btn btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i> Logi välja
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="stats-card">
+                    <h3><i class="fas fa-chart-pie"></i> Statistika</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Kokku:</span>
+                        <span class="stat-value" id="totalTasks">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Ootel:</span>
+                        <span class="stat-value stat-pending" id="pendingTasks">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Pooleli:</span>
+                        <span class="stat-value stat-progress" id="inProgressTasks">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Valmis:</span>
+                        <span class="stat-value stat-completed" id="completedTasks">0</span>
+                    </div>
+                </div>
+
+                <div class="filters-card">
+                    <h3><i class="fas fa-filter"></i> Filtrid</h3>
+                    <div class="filter-group">
+                        <label>Staatus:</label>
+                        <select id="filterStatus">
+                            <option value="">Kõik</option>
+                            <option value="pending">Ootel</option>
+                            <option value="in-progress">Pooleli</option>
+                            <option value="completed">Valmis</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Sorteerimine:</label>
+                        <select id="sortBy">
+                            <option value="deadline">Tähtaja järgi</option>
+                            <option value="title">Nime järgi</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Järjekord:</label>
+                        <select id="sortOrder">
+                            <option value="asc">Kasvav</option>
+                            <option value="desc">Kahanev</option>
+                        </select>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Toolbar -->
+                <div class="toolbar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Otsi ülesandeid...">
+                    </div>
+                    <button id="addTaskBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Uus ülesanne
+                    </button>
+                </div>
+
+                <!-- Tasks Grid -->
+                <div id="tasksContainer" class="tasks-grid">
+                    <!-- Tasks will be loaded here -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <i class="fas fa-inbox"></i>
+                    <h3>Ülesandeid pole</h3>
+                    <p>Loo oma esimene ülesanne!</p>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Laadimine...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Uus ülesanne</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="taskForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskTitle">Pealkiri *</label>
+                        <input type="text" id="taskTitle" required placeholder="Matemaatika kodutöö">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskSubject">Aine *</label>
+                        <input type="text" id="taskSubject" required placeholder="Matemaatika">
+                    </div>
+                    <div class="form-group">
+                        <label for="taskType">Ülesande tüüp *</label>
+                        <select id="taskType" required>
+                            <option value="homework">Kodutöö</option>
+                            <option value="essay">Essee</option>
+                            <option value="practical">Praktiline töö</option>
+                            <option value="exam">Eksam</option>
+                            <option value="project">Projekt</option>
+                            <option value="presentation">Esitlus</option>
+                            <option value="lab">Laborant</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskDeadline">Tähtaeg *</label>
+                        <input type="datetime-local" id="taskDeadline" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskStatus">Staatus</label>
+                        <select id="taskStatus">
+                            <option value="pending">Ootel</option>
+                            <option value="in-progress">Pooleli</option>
+                            <option value="completed">Valmis</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskDescription">Kirjeldus</label>
+                    <textarea id="taskDescription" rows="3" placeholder="Lahenda ülesanded 1-10 lehekülg 45"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskComments">Kommentaarid</label>
+                    <textarea id="taskComments" rows="2" placeholder="Lisainfo"></textarea>
+                </div>
+
+                <input type="hidden" id="taskId">
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary cancel-modal">Tühista</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Salvesta
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
