@@ -9,8 +9,9 @@ public class AppDbContext : DbContext
     {
     }
     
-    public DbSet<User> Users { get; set; }
-    public DbSet<TaskItem> Tasks { get; set; }
+    public DbSet<User> Users { get; set; } = null!;
+    public DbSet<TaskItem> Tasks { get; set; } = null!;
+    public DbSet<TaskType> TaskTypes { get; set; } = null!;
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -41,6 +42,15 @@ public class AppDbContext : DbContext
                   .WithMany(u => u.Tasks)
                   .HasForeignKey(e => e.UserId)
                   .OnDelete(DeleteBehavior.Cascade);
+        });
+        
+        // Configure TaskType entity
+        modelBuilder.Entity<TaskType>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.HasIndex(e => e.Name).IsUnique();
+            entity.Property(e => e.Name).IsRequired().HasMaxLength(50);
+            entity.Property(e => e.DisplayName).IsRequired().HasMaxLength(100);
         });
     }
 }

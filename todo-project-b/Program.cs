@@ -4,6 +4,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using todo_project_b.Data;
+using todo_project_b.DTOs;
+using todo_project_b.Models;
 using todo_project_b.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -132,6 +134,38 @@ using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     dbContext.Database.EnsureCreated();
+    
+    // Create default admin user if no users exist
+    if (!dbContext.Users.Any())
+    {
+        var authService = scope.ServiceProvider.GetRequiredService<IAuthService>();
+        await authService.Register(new RegisterRequest 
+        { 
+            Email = "admin@admin.com", 
+            Password = "admin123",
+            IsAdmin = true 
+        });
+        Console.WriteLine("Default admin user created: admin@admin.com / admin123");
+    }
+    
+    // Initialize default task types if none exist
+    if (!dbContext.TaskTypes.Any())
+    {
+        var defaultTaskTypes = new[]
+        {
+            new TaskType { Name = "homework", DisplayName = "Kodutöö", IsDefault = true },
+            new TaskType { Name = "essay", DisplayName = "Essee", IsDefault = true },
+            new TaskType { Name = "practical", DisplayName = "Praktiline töö", IsDefault = true },
+            new TaskType { Name = "exam", DisplayName = "Eksam", IsDefault = true },
+            new TaskType { Name = "project", DisplayName = "Projekt", IsDefault = true },
+            new TaskType { Name = "presentation", DisplayName = "Esitlus", IsDefault = true },
+            new TaskType { Name = "lab", DisplayName = "Laborant", IsDefault = true }
+        };
+        
+        dbContext.TaskTypes.AddRange(defaultTaskTypes);
+        await dbContext.SaveChangesAsync();
+        Console.WriteLine("Default task types created");
+    }
 }
 
 app.Run();
